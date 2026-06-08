@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* ── Reserva brand: blue scale (replaces teal) ── */
+  --color-teal-50:  #EEF5FF;
+  --color-teal-100: #D9E9FF;
+  --color-teal-200: #B3D1FF;
+  --color-teal-300: #80B3FF;
+  --color-teal-400: #4D90F5;
+  --color-teal-500: #3B86EF;
+  --color-teal-600: #2B7FE8;
+  --color-teal-700: #1A64C8;
+  --color-teal-800: #1249A0;
+  --color-teal-900: #0A2F72;
+  --color-teal-950: #061D50;
+
+  /* ── Reserva brand: mint/teal accent (logo bottom-right) ── */
+  --color-mint-50:  #EDFCF8;
+  --color-mint-100: #D3F8EF;
+  --color-mint-200: #A7F2E0;
+  --color-mint-300: #70E6CD;
+  --color-mint-400: #3CD3B5;
+  --color-mint-500: #1CC9A4;
+  --color-mint-600: #15A888;
+  --color-mint-700: #11866D;
+  --color-mint-800: #0D6655;
+  --color-mint-900: #094840;
+  --color-mint-950: #042E28;
+
+  /* ── Reserva brand: navy (logo text color) ── */
+  --color-navy-50:  #EEF0F8;
+  --color-navy-100: #D5DCEF;
+  --color-navy-200: #A5B3DF;
+  --color-navy-300: #6F88CA;
+  --color-navy-400: #4362B3;
+  --color-navy-500: #2B4C9A;
+  --color-navy-600: #1F3B80;
+  --color-navy-700: #162B6E;
+  --color-navy-800: #0F1E51;
+  --color-navy-900: #081439;
+  --color-navy-950: #04091F;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: -8;
+
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  /* Reserva brand palette */
+  --background: 216 33% 98%;       /* barely-there blue-white */
+  --foreground: 225 60% 18%;       /* dark navy text */
+
+  --border: 216 20% 91%;
+  --input: 216 20% 91%;
+  --ring: 215 80% 54%;             /* brand blue focus ring */
+
+  --card: 0 0% 100%;
+  --card-foreground: 225 60% 18%;
+  --card-border: 216 20% 91%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 225 60% 18%;
+  --popover-border: 216 20% 91%;
+
+  /* Brand blue (#2B7FE8) */
+  --primary: 215 80% 54%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 215 40% 93%;
+  --secondary-foreground: 215 80% 40%;
+
+  --muted: 216 20% 95%;
+  --muted-foreground: 216 20% 48%;
+
+  /* Mint accent (#1CC9A4) */
+  --accent: 163 73% 45%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Sidebar: navy (#162B6E) */
+  --sidebar: 225 63% 26%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-border: 225 63% 20%;
+  --sidebar-primary: 215 80% 54%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 225 63% 32%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-ring: 215 80% 65%;
+
+  --chart-1: 215 80% 54%;
+  --chart-2: 163 73% 45%;
+  --chart-3: 225 63% 45%;
+  --chart-4: 215 50% 70%;
+  --chart-5: 45 90% 50%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: 0.75rem;
+  
+  --shadow-sm: 0px 2px 4px 0px rgba(0,0,0,0.02);
+  --shadow: 0px 4px 8px 0px rgba(0,0,0,0.04);
+  --shadow-md: 0px 8px 16px 0px rgba(0,0,0,0.06);
+
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 200 40% 8%;
+  --foreground: 120 20% 98%;
+
+  --border: 200 30% 15%;
+  --input: 200 30% 15%;
+  --ring: 175 75% 35%;
+
+  --card: 200 40% 10%;
+  --card-foreground: 120 20% 98%;
+  --card-border: 200 30% 15%;
+
+  --popover: 200 40% 10%;
+  --popover-foreground: 120 20% 98%;
+  --popover-border: 200 30% 15%;
+
+  --primary: 175 75% 35%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 200 30% 15%;
+  --secondary-foreground: 120 20% 98%;
+
+  --muted: 200 30% 12%;
+  --muted-foreground: 200 10% 60%;
+
+  --accent: 200 30% 15%;
+  --accent-foreground: 120 20% 98%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --sidebar: 200 40% 10%;
+  --sidebar-foreground: 120 20% 98%;
+  --sidebar-border: 200 30% 15%;
+  --sidebar-primary: 175 75% 35%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 200 30% 15%;
+  --sidebar-accent-foreground: 120 20% 98%;
+  --sidebar-ring: 175 75% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .font-arabic {
+    font-family: 'Noto Kufi Arabic', 'Inter', sans-serif;
+    letter-spacing: 0;
+  }
+}

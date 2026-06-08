@@ -1,0 +1,46 @@
+    # Auth Schemas
+    RegisterBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 6
+        phone:
+          type: string
+        role:
+          type: string
+          enum: [patient, doctor, admin]
+          default: patient
+        birthdate:
+          type: string
+        sex:
+          type: string
+          enum: [male, female]
+        bloodType:
+          type: string
+        wilaya:
+          type: string
+        commune:
+          type: string
+        allergies:
+          type: string
+        chronicConditions:
+          type: string
+        specialtyId:
+          type: integer
+      required: [name, email, password]
+
+    LoginBody:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required: [email, password]

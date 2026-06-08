@@ -1,0 +1,119 @@
+You are a senior full-stack developer improving a SaaS healthcare platform called "RESERVA".
+
+Implement a complete "E-Prescription System" with auto-filled doctor data, templates, printing, and PDF export.
+
+---
+
+### 🧾 Prescription Layout (A4 - Professional)
+
+Design a clean medical prescription layout that includes:
+
+#### 🩺 Doctor Information (Auto-filled from profile)
+
+* Full Name
+* Specialty
+* Clinic Address
+* **Phone Number (NEW - REQUIRED)**
+* Logo (if available)
+
+---
+
+#### 📅 Prescription Metadata
+
+* **Date (auto-generated - REQUIRED)**
+
+  * Default: current system date
+  * Format: DD/MM/YYYY
+  * Editable if needed
+
+---
+
+#### 👤 Patient Information
+
+* Patient Name
+* Age
+* Gender
+
+---
+
+#### 📋 Medical Content
+
+* Diagnosis / Notes
+* Medications list:
+
+  * Name
+  * Dosage
+  * Duration
+
+---
+
+#### ✍️ Footer
+
+* Doctor signature area
+* Optional stamp
+
+---
+
+### ⚙️ Functional Requirements
+
+1. **Auto-Fill Doctor Data**
+
+* Fetch from doctor profile created during registration:
+
+  * name
+  * specialty
+  * address
+  * **phone number (NEW FIELD - must be stored in database)**
+  * logo
+
+---
+
+2. **Date Handling**
+
+* Automatically insert current date when creating a prescription
+* Allow manual editing if needed
+* Store date in database
+
+---
+
+3. **Print & PDF**
+
+* Print button → clean print layout (window.print())
+* Download as PDF → A4 format
+* Ensure:
+
+  * Doctor phone number and date are clearly visible
+  * Layout is not broken
+
+---
+
+4. **Database Update**
+   Ensure prescription schema includes:
+
+* doctor_phone
+* prescription_date
+
+---
+
+5. **UI/UX**
+
+* Place phone number under doctor info (header section)
+* Place date on top-right of the prescription (standard format)
+
+---
+
+### 💡 Bonus:
+
+* Format phone number properly (international format optional)
+* Add "Issued on:" label before date
+
+---
+
+### 📦 Expected Output:
+
+* Updated database schema
+* Updated UI layout (HTML/CSS)
+* Example prescription JSON including phone + date
+* Print + PDF working with new fields
+
+Make it production-ready and consistent with real-world medical documents.
